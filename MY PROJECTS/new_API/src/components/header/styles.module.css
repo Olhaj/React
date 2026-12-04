@@ -1,0 +1,43 @@
+.header,
+.header_nav {
+  display: flex;
+  align-items: center;
+}
+
+.header {
+  padding: 38px 0 39px;
+  gap: 368px;
+  color: #090808cc;
+  background-color: #3f5cc0;
+}
+
+.header_logo {
+  margin-left: 130px;
+}
+
+.header_nav {
+  gap: 60px;
+}
+
+.header_nav > .header_link {
+  position: relative;
+}
+
+.header_nav > .header_link:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  right: -60px;
+  width: 1px;
+  height: 28px;
+  background-color: rgb(28 54 138 / 35%);
+  transform: translateY(-50%);
+}
+
+.header_link {
+  text-decoration: none;
+  color: #090808cc;
+  font-family: Montserrat;
+  font-weight: 700;
+  font-size: 16px;
+}
