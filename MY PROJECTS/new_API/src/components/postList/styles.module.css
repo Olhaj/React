@@ -1,0 +1,59 @@
+.posts_panel {
+  min-height: 442px;
+  padding: 28px 54px 24px;
+  border: 3px solid #20baff;
+  background: #809cf9;
+}
+
+.posts_panel h1 {
+  margin: 0 0 60px;
+  text-align: center;
+  font-size: 20px;
+  font-weight: 800;
+}
+
+.post_list {
+  display: grid;
+  gap: 16px;
+}
+
+.pagination {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 28px;
+}
+
+.previous_button {
+  margin-right: auto;
+}
+
+.button {
+  border: 0;
+  border-radius: 14px;
+  padding: 7px 14px;
+  background: #496bc8;
+  color: #101f50;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.button:disabled {
+  cursor: wait;
+  opacity: 0.7;
+}
+
+.status_message,
+.status_message_error {
+  text-align: center;
+}
+
+.status_message_error {
+  color: #8d1730;
+}
+
+@media (max-width: 700px) {
+  .posts_panel {
+    padding: 24px 16px;
+  }
+}

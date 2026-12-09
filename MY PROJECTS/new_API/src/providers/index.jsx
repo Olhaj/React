@@ -1,19 +1,37 @@
 import { useEffect, useState } from "react";
-import { PostsContext } from "../context/PostsContext";
+import { PostsContext } from "../context/index";
 
 const API_URL = "https://6b127c32346a7b14ea751974.mockapi.io";
 const POSTS_URL = `${API_URL}/posts`;
 const PAGE_SIZE = 3;
 
-// Загружает страницу постов с API.
+// Загружает все посты, сортирует от новых к старым и возвращает нужную страницу.
 async function requestPostsPage(page) {
-  const response = await fetch(`${POSTS_URL}?page=${page}&limit=${PAGE_SIZE}`);
+  const response = await fetch(POSTS_URL);
 
   if (!response.ok) {
     throw new Error("Не удалось загрузить посты.");
   }
 
-  return response.json();
+  const result = await response.json();
+  const allPosts = Array.isArray(result) ? result : [];
+
+  const sortedPosts = [...allPosts].sort((a, b) => {
+    const dateDifference =
+      new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime();
+
+    // Если даты одинаковые или отсутствуют, сравнивает ID.
+    if (Number.isFinite(dateDifference) && dateDifference !== 0) {
+      return dateDifference;
+    }
+
+    return String(b.id).localeCompare(String(a.id), undefined, {
+      numeric: true,
+    });
+  });
+
+  const startIndex = (page - 1) * PAGE_SIZE;
+  return sortedPosts.slice(startIndex, startIndex + PAGE_SIZE);
 }
 
 // Хранит данные и передаёт их вложенным компонентам.
@@ -56,19 +74,26 @@ function PostsProvider({ children }) {
     };
   }, []);
 
-  // Загружает следующую страницу и добавляет её к текущему списку.
-  async function loadMore() {
-    if (loadingMore || !hasMore) return;
+  // Переходит на выбранную страницу и показывает её посты.
+  async function loadPage(nextPage) {
+    if (loadingMore || nextPage < 1 || (!hasMore && nextPage > page)) {
+      return;
+    }
 
     setLoadingMore(true);
     setError("");
 
     try {
-      const nextPage = page + 1;
       const result = await requestPostsPage(nextPage);
       const items = Array.isArray(result) ? result : [];
 
-      setPosts((currentPosts) => [...currentPosts, ...items]);
+      // На последней странице не оставляет пустой список и скрывает «Дальше».
+      if (items.length === 0 && nextPage > 1) {
+        setHasMore(false);
+        return;
+      }
+
+      setPosts(items);
       setPage(nextPage);
       setHasMore(items.length === PAGE_SIZE);
     } catch (requestError) {
@@ -76,6 +101,16 @@ function PostsProvider({ children }) {
     } finally {
       setLoadingMore(false);
     }
+  }
+
+  // Показывает предыдущую страницу.
+  function loadPrevious() {
+    if (page > 1) loadPage(page - 1);
+  }
+
+  // Показывает следующую страницу.
+  function loadNext() {
+    if (hasMore) loadPage(page + 1);
   }
 
   // Создаёт пост и добавляет ответ сервера в начало списка.
@@ -94,8 +129,14 @@ function PostsProvider({ children }) {
         throw new Error("Не удалось опубликовать пост.");
       }
 
-      const createdPost = await response.json();
-      setPosts((currentPosts) => [createdPost, ...currentPosts]);
+      await response.json();
+
+      const result = await requestPostsPage(1);
+      const firstPage = Array.isArray(result) ? result : [];
+
+      setPosts(firstPage);
+      setPage(1);
+      setHasMore(firstPage.length === PAGE_SIZE);
 
       return true;
     } catch (requestError) {
@@ -140,7 +181,9 @@ function PostsProvider({ children }) {
     submitting,
     deletingId,
     error,
-    loadMore,
+    loadPage,
+    loadPrevious,
+    loadNext,
     createPost,
     deletePost,
   };
