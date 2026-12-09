@@ -1,0 +1,105 @@
+.post_card {
+  display: grid;
+  grid-template-columns: 88px minmax(0, 1fr) 58px;
+  align-items: stretch;
+  gap: 22px;
+  min-height: 75px;
+  padding: 12px 12px 10px 10px;
+  border-radius: 9px;
+  background-color: #4c6ecb;
+  color: #101f50;
+}
+
+.post_author {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  border-right: 1px solid rgb(20 43 112 / 24%);
+  font-size: 9px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.user_icon {
+  width: 24px;
+  height: 24px;
+  flex: 0 0 auto;
+  fill: none;
+  stroke: #112452;
+  stroke-width: 1.4;
+}
+
+.post_content {
+  min-width: 0;
+}
+
+.post_content h2 {
+  margin: -2px 0 5px;
+  overflow-wrap: anywhere;
+  font-size: 16px;
+  font-weight: 800;
+}
+
+.post_content p {
+  margin: 0;
+  overflow-wrap: anywhere;
+  font-size: 26px;
+  line-height: 1.15;
+  font-weight: 800;
+}
+
+.post_actions {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.post_id {
+  font-size: 9px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.delete_button {
+  border: 0;
+  border-radius: 4px;
+  padding: 5px 9px;
+  background-color: #3158ad;
+  color: #10214e;
+  font-size: 9px;
+  font-weight: 800;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.delete_button:disabled {
+  cursor: wait;
+  opacity: 0.7;
+}
+
+@media (max-width: 520px) {
+  .post_card {
+    grid-template-columns: 28px minmax(0, 1fr);
+    gap: 9px;
+  }
+
+  .post_author {
+    border-right: 0;
+  }
+
+  .post_author span {
+    display: none;
+  }
+
+  .post_actions {
+    grid-column: 2;
+    flex-direction: row;
+    align-items: center;
+  }
+
+  .post_content p {
+    font-size: 20px;
+  }
+}

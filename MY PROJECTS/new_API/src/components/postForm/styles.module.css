@@ -1,0 +1,94 @@
+.composer_panel {
+  min-width: 400px;
+  min-height: 500px;
+  padding: 28px 35px;
+  background-color: #7898f8;
+}
+
+.composer_panel h2 {
+  margin: 0 0 60px;
+  text-align: center;
+  font-size: 20px;
+  line-height: 1.2;
+  font-weight: 800;
+}
+
+.composer {
+  display: grid;
+  grid-template-columns: 28px minmax(0, 1fr);
+  gap: 20px;
+  padding: 14px 8px;
+  border-radius: 9px;
+  background-color: #4c6ecb;
+}
+
+.composer_avatar {
+  padding-top: 1px;
+}
+
+.composer_avatar svg {
+  width: 24px;
+  height: 24px;
+  fill: none;
+  stroke: #112452;
+  stroke-width: 1.4;
+}
+
+.composer_fields {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.composer_fields label {
+  color: #2a437c;
+  font-size: 8px;
+  line-height: 1.1;
+}
+
+.composer_fields input,
+.composer_fields textarea {
+  width: 100%;
+  padding: 3px;
+  border: 0;
+  border-bottom: 1px solid rgb(24 47 112 / 28%);
+  outline: 0;
+  background: transparent;
+  color: #14234e;
+  font: inherit;
+  font-size: 11px;
+}
+
+.composer_fields textarea {
+  min-height: 48px;
+  resize: vertical;
+}
+
+.composer_fields button {
+  align-self: flex-end;
+  margin-top: 14px;
+  padding: 6px 12px;
+  border: 0;
+  border-radius: 4px;
+  background-color: #3158ad;
+  color: #10214e;
+  font-size: 9px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.composer_fields button:disabled {
+  cursor: wait;
+  opacity: 0.7;
+}
+
+@media (max-width: 800px) {
+  .composer_panel {
+    min-height: auto;
+    padding-bottom: 30px;
+  }
+
+  .composer_panel h2 {
+    margin-bottom: 28px;
+  }
+}
