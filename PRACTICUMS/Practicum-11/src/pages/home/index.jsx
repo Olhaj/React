@@ -3,9 +3,9 @@ import styles from "./styles.module.css";
 function Home() {
   return (
     <section className={styles.card}>
-      <p className={styles.label}>React Practicum 11</p>
-      <h1>Добро пожаловать!</h1>
-      <p>Открой раздел «Пользователи», чтобы посмотреть список и профили.</p>
+      <p className={styles.label}>Database</p>
+      <h1>Welcome!</h1>
+      <p>Open the "Users" section to view the list and profiles.</p>
     </section>
   );
 }

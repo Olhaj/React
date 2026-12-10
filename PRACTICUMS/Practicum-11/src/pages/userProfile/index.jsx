@@ -9,23 +9,23 @@ function UserProfile() {
   if (!user) {
     return (
       <section className={styles.card}>
-        <h1>Пользователь не найден</h1>
-        <Link to="/users">Вернуться к списку</Link>
+        <h1>User not found</h1>
+        <Link to="/users">Return to the list</Link>
       </section>
     );
   }
 
   return (
     <section className={styles.card}>
-      <p className={styles.label}>Профиль пользователя</p>
+      <p className={styles.label}>User profile:</p>
       <h1>{user.name}</h1>
       <p>
-        <strong>Возраст:</strong> {user.age}
+        <strong>Age:</strong> {user.age}
       </p>
       <p>
-        <strong>О себе:</strong> {user.bio}
+        <strong>About me:</strong> {user.bio}
       </p>
-      <Link to="/users">← Назад к пользователям</Link>
+      <Link to="/users">← Back to users</Link>
     </section>
   );
 }
