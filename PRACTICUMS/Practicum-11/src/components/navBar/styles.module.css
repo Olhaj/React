@@ -1,0 +1,39 @@
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  padding: 18px max(24px, calc((100% - 1000px) / 2));
+  background: #23395d;
+}
+
+.logo,
+.links a {
+  color: #fff;
+  text-decoration: none;
+}
+
+.logo {
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.links {
+  display: flex;
+  gap: 24px;
+}
+
+.links a:hover {
+  color: #b8d8ff;
+}
+
+@media (max-width: 480px) {
+  .navbar {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .links {
+    gap: 18px;
+  }
+}

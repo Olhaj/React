@@ -1,0 +1,15 @@
+.app {
+  min-height: 100vh;
+}
+
+.main {
+  width: min(100% - 40px, 1000px);
+  margin: 48px auto;
+}
+
+@media (max-width: 600px) {
+  .main {
+    width: min(100% - 28px, 1000px);
+    margin: 28px auto;
+  }
+}
