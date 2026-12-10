@@ -1,0 +1,30 @@
+.card {
+  padding: 32px;
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 8px 24px rgb(35 57 93 / 10%);
+}
+
+.card h1 {
+  margin: 8px 0 24px;
+  color: #23395d;
+}
+
+.card p {
+  line-height: 1.6;
+}
+
+.card a {
+  display: inline-block;
+  margin-top: 16px;
+  color: #3569a8;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.label {
+  color: #5684bd;
+  font-size: 14px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
