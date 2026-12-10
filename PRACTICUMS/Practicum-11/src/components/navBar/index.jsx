@@ -5,12 +5,12 @@ function Navbar() {
   return (
     <nav className={styles.navbar}>
       <Link className={styles.logo} to="/">
-        React Practicum
+        Database
       </Link>
 
       <div className={styles.links}>
-        <Link to="/">Главная</Link>
-        <Link to="/users">Пользователи</Link>
+        <Link to="/">Home</Link>
+        <Link to="/users">Users</Link>
       </div>
     </nav>
   );

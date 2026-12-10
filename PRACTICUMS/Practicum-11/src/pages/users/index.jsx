@@ -5,10 +5,8 @@ import styles from "./styles.module.css";
 function Users() {
   return (
     <section className={styles.section}>
-      <h1>Пользователи</h1>
-      <p className={styles.description}>
-        Выбери пользователя, чтобы открыть профиль.
-      </p>
+      <h1>Users</h1>
+      <p className={styles.description}>Select a user to open their profile.</p>
 
       <ul className={styles.list}>
         {users.map((user) => (
