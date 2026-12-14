@@ -1,0 +1,20 @@
+.app {
+  max-width: 450px;
+  margin: 150px auto;
+  padding: 10px 20px 24px;
+  border-radius: 10px;
+  background: #fff;
+  background-image: url("https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQGzYQo6XEypcg9n20l2DBH80XiG8B9GxHNLbykMRzQ8g&s=10");
+}
+
+.title {
+  width: fit-content;
+  margin: 40px auto 30px;
+  padding: 6px 22px;
+  color: #29232b;
+  font-size: 24px;
+  font-weight: 400;
+  letter-spacing: 2px;
+  background: #d58bb7;
+  clip-path: polygon(8% 8%, 94% 0, 100% 14%, 96% 87%, 7% 100%, 0 84%, 4% 18%);
+}
