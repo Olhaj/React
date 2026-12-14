@@ -11,14 +11,15 @@ function TodoForm() {
     event.preventDefault();
 
     const trimmedText = text.trim();
+
     if (!trimmedText) return;
 
-    dispatch(addTodoAction(trimmedText));
+    dispatch(addTodoAction(Date.now(), trimmedText));
     setText("");
   }
 
   return (
-    <from className={styles.from} onSubmit={handleSubmit}>
+    <form className={styles.from} onSubmit={handleSubmit}>
       <input
         className={styles.input}
         value={text}
@@ -29,7 +30,7 @@ function TodoForm() {
       <button className={styles.addBtn} type="submit">
         Add
       </button>
-    </from>
+    </form>
   );
 }
 

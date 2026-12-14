@@ -13,10 +13,11 @@ function TodoList() {
 
   return (
     <ul className={styles.list}>
-      {todos.map((todo) => (
+      {todos.map((todo, index) => (
         <TodoItem
           key={todo.id}
           todo={todo}
+          number={index + 1}
           onToggle={(id) => dispatch(toggleAction(id))}
           onRemove={(id) => dispatch(removeAction(id))}
         />

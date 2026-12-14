@@ -1,0 +1,13 @@
+.list {
+  display: grid;
+  gap: 8px;
+  padding: 0;
+  margin: 30px 0 0 50px;
+  list-style: none;
+}
+
+.empty {
+  color: #e6e3ed;
+  text-align: center;
+  font-size: 34px;
+}
