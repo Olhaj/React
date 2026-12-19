@@ -1,0 +1,57 @@
+.form {
+  display: grid;
+  gap: 10px;
+  max-width: 420px;
+  margin: 50px auto 28px;
+}
+
+.titleInput,
+.textInput {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid #c9cdd3;
+  border-radius: 4px;
+  background: #dc87be;
+  font: inherit;
+}
+
+.textInput {
+  resize: vertical;
+}
+
+.titleInput:focus,
+.textInput:focus {
+  border-color: #68778c;
+  outline: 2px solid rgb(104 119 140 / 18%);
+}
+
+.buttons {
+  display: flex;
+  gap: 8px;
+}
+
+.saveBtn,
+.cancelBtn {
+  padding: 8px 12px;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.saveBtn {
+  color: white;
+  border: 1px solid #2d56db;
+  background: #2d56db;
+}
+
+.cancelBtn {
+  border: 1px solid #adafb0;
+  background-color: #adafb0;
+}
+
+.saveBtn:hover {
+  background: #5476e5;
+}
+
+.cancelBtn:hover {
+  background: #dee2e4;
+}
