@@ -1,0 +1,50 @@
+.note {
+  padding: 14px;
+  border-radius: 10px;
+  border: 1px solid #dedfe3;
+  background: #d991ed;
+}
+
+.title {
+  margin: 0 0 10px;
+  color: #252a32;
+  font-size: 18px;
+}
+
+.text {
+  margin: 0 0 14px;
+  color: #424750;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.actions {
+  display: flex;
+  gap: 6px;
+}
+
+.editBtn,
+.deleteBtn {
+  padding: 4px 8px;
+  border-radius: 3px;
+  cursor: pointer;
+}
+
+.editBtn {
+  border: 1px solid #2a6eeb;
+  background-color: #2a6eeb;
+}
+
+.deleteBtn {
+  color: red;
+  border: 1px solid rgb(230, 52, 52);
+  background-color: rgb(238, 207, 207);
+}
+
+.editBtn:hover {
+  background-color: #4380f0;
+}
+
+.deleteBtn:hover {
+  background: rgb(236, 226, 226);
+}

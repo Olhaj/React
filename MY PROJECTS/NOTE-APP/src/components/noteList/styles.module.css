@@ -1,0 +1,14 @@
+.noteList {
+  width: min(100%, 520px);
+  margin: 0 auto;
+}
+
+.list {
+  display: grid;
+  gap: 14px;
+}
+
+.empty {
+  color: #777d86;
+  text-align: center;
+}
